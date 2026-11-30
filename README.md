@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UC Repeat-Booking Discovery Engine
 
-## Getting Started
+This is the public page for an independent graduation project. It shows facts from two data files. Do not edit `app/page.tsx` to change facts.
 
-First, run the development server:
+## Change a link
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Open `data/links.json` and change the text inside the quotes for the link you want to update.
+
+If a link is not ready yet, leave it as `PASTE_...`. The button will show “Link coming soon”. Leave `deck` empty if there is no deck.
+
+## Change a number or label
+
+Open `data/stats.json` and change the value you want. Percentages are already written there; the page never calculates them.
+
+If you changed a stage `count`, refresh the bar widths. From this project folder, run:
+
+```powershell
+node scripts/update-bar-percent.mjs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This updates `barPercent` in `data/stats.json`. Do not edit `barPercent` by hand.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publish the change
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The page reads the data files when Vercel builds it, so you must publish after editing them.
 
-## Learn More
+Usual way — commit the change first, then push:
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+git add data/links.json data/stats.json
+git commit -m "Update site facts"
+git push
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Alternative — publish directly with Vercel:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+vercel --prod
+```
 
-## Deploy on Vercel
+Then open https://uc-engine-front.vercel.app and check the page.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Secrets
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Do not put tokens, keys, passwords or `.env` files in this project. This page does not need them.
