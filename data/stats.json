@@ -1,0 +1,30 @@
+{
+  "asOf": "29 Nov 2026",
+  "postsCollected": 1616,
+  "postsReadSoFar": 1616,
+  "relevantPosts": 1221,
+  "whereTheyDrop": {
+    "note": "Of 1,221 relevant posts",
+    "rows": [
+      { "label": "Tagged to a stage in the journey (41 branches)", "count": 761, "share": "62%" },
+      { "label": "Relevant, but no sign of rebooking either way", "count": 439, "share": "36%" },
+      { "label": "Does not fit the tree (app glitches, unclear)", "count": 21, "share": "2%" }
+    ]
+  },
+  "stages": [
+    { "code": "A", "name": "Need arises", "count": 32 },
+    { "code": "B", "name": "UC comes to mind", "count": 5 },
+    { "code": "C", "name": "UC can serve", "count": 121 },
+    { "code": "D", "name": "UC is picked again", "count": 335 },
+    { "code": "E", "name": "Booking completes", "count": 172 },
+    { "code": "F", "name": "Booking counts", "count": 96 }
+  ],
+  "quality": [
+    { "label": "Blind test on 20 posts", "value": "90% agreement with my own tags" },
+    { "label": "Fresh test on 10 unseen posts", "value": "74% at first, 80% after 3 corrections of mine" }
+  ],
+  "sources": [
+    { "name": "Play Store reviews", "count": 1315 },
+    { "name": "YouTube, App Store, Reddit, Trustpilot, other", "count": 301 }
+  ]
+}
