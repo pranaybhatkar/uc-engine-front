@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# generated public copy of the link config
+/public/links.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

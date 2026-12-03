@@ -1,33 +1,33 @@
 # UC Repeat-Booking Discovery Engine
 
-This is the public page for an independent graduation project. It shows facts from two data files. Do not edit `app/page.tsx` to change facts.
+This is the public page for an independent graduation project. The live page is `public/index.html`, served at `/` by a rewrite in `next.config.ts`. The earlier Next.js page is kept in `app/page.tsx` and `backups/app-page.old.tsx` as a rollback; it is not served at `/`.
 
 ## Change a link
 
 Open `data/links.json` and change the text inside the quotes for the link you want to update.
 
-If a link is not ready yet, leave it as `PASTE_...`. The button will show “Link coming soon”. Leave `deck` empty if there is no deck.
+`predev` and `prebuild` copy that file to `public/links.json`, which the page reads. If you change a form URL, also update the two hardcoded fallback links in `public/index.html` so the fallback points to the same form. The fallback is used only if `links.json` cannot load or contains a `PASTE_...` placeholder.
 
 ## Change a number or label
 
-Open `data/stats.json` and change the value you want. Percentages are already written there; the page never calculates them.
-
-If you changed a stage `count`, refresh the bar widths. From this project folder, run:
+Open `public/index.html` and edit the text there. The stage counts and shortlist data are in the `STAGES` and `OPP` arrays near the bottom of the file. The page calculates its percentages in the browser, so check the result locally:
 
 ```powershell
-node scripts/update-bar-percent.mjs
+npm run dev
 ```
 
-This updates `barPercent` in `data/stats.json`. Do not edit `barPercent` by hand.
+Then open http://localhost:3000.
+
+`data/stats.json` belongs to the earlier Next.js page. The live page does not read it.
 
 ## Publish the change
 
-The page reads the data files when Vercel builds it, so you must publish after editing them.
+The page reads `data/links.json` when Vercel builds it, so you must publish after editing it.
 
 Usual way — commit the change first, then push:
 
 ```powershell
-git add data/links.json data/stats.json
+git add data/links.json public/index.html
 git commit -m "Update site facts"
 git push
 ```
