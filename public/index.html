@@ -247,6 +247,7 @@ footer .wrap{display:grid;gap:10px}
             <div class="time">≈ 1 minute</div>
           </a>
         </div>
+        <p style="margin-top:14px;font-size:14px;color:var(--muted)"><a data-link="kpiTree" href="https://drive.google.com/file/d/1o1waU_WqaO7yCEXegEyR3Omj-TNvJZSK/view?usp=sharing" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:3px">View the KPI tree ↗</a></p>
         <p class="privacy"><span aria-hidden="true">🔒</span><span>Please don't paste names, phone numbers, addresses or booking details. The engine removes them anyway and never stores the post text.</span></p>
       </div>
 
@@ -521,7 +522,8 @@ document.querySelectorAll('.reveal,.opp,.comp').forEach(el=>io.observe(el));
 (() => {
   const fallback = {
     tryIt: "https://uc-capstone-pranay.app.n8n.cloud/form/881ae5bd-426d-41ca-ac8b-d12887b6fe33",
-    explore: "https://uc-capstone-pranay.app.n8n.cloud/form/095ae8ee-625b-431e-a5e4-d1bd5b4a7516"
+    explore: "https://uc-capstone-pranay.app.n8n.cloud/form/095ae8ee-625b-431e-a5e4-d1bd5b4a7516",
+    kpiTree: "https://drive.google.com/file/d/1o1waU_WqaO7yCEXegEyR3Omj-TNvJZSK/view?usp=sharing"
   };
   const usable = (value) => typeof value === "string" && value.length > 0 && !value.startsWith("PASTE_");
   fetch("/links.json", { cache: "no-store" })
@@ -532,11 +534,15 @@ document.querySelectorAll('.reveal,.opp,.comp').forEach(el=>io.observe(el));
     .then((data) => {
       const tryIt = usable(data.tryIt) ? data.tryIt : fallback.tryIt;
       const explore = usable(data.explore) ? data.explore : fallback.explore;
+      const kpiTree = usable(data.kpiTree) ? data.kpiTree : fallback.kpiTree;
       document.querySelectorAll('[data-form="tag"]').forEach((link) => {
         link.href = tryIt;
       });
       document.querySelectorAll('[data-form="ask"]').forEach((link) => {
         link.href = explore;
+      });
+      document.querySelectorAll('[data-link="kpiTree"]').forEach((link) => {
+        link.href = kpiTree;
       });
     })
     .catch(() => {
